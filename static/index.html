@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ForkWise: decide, then dine</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b3b2e;--l:#c6f24e;--i:#11211c;--bg:#f4f7f2;--w:#fff;--p:#0b3b2e;--r:#c2410c}
+*{box-sizing:border-box}body{margin:0;min-width:1024px;background:var(--bg);color:var(--i);font:16px/1.55 Manrope,sans-serif}html.big{zoom:1.15}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.03em;line-height:1.1;margin:0 0 .5em}h1{font-size:4.6rem}h2{font-size:2.2rem}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;padding:14px 48px;background:var(--g);color:#fff}nav b{font:800 1.6rem Sora;color:var(--l)}#links{display:flex;gap:6px;flex:1;justify-content:center}nav a{color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:8px}nav a:hover{background:#ffffff1f}nav a.on{background:var(--l);color:var(--g)}
+main>section,footer{max-width:1360px;margin:auto;padding:40px 48px}
+.btn,button,input,select{font:inherit;border-radius:10px;padding:12px 20px;border:1.5px solid #cbd6cd;background:#fff;color:var(--i)}
+.btn,button{background:var(--g);border-color:var(--g);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover,button:hover{filter:brightness(1.2)}button.o{background:#fff;color:var(--g)}.lime{background:var(--l);border-color:var(--l);color:var(--g)}:focus-visible{outline:3px solid var(--r)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grow{flex:1}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;min-height:74vh}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mosaic .ph{height:240px;border-radius:24px;transition:transform .3s;animation:up .8s both}.mosaic .ph:nth-child(even){transform:translateY(36px)}.mosaic .ph:hover{filter:saturate(1.3)}@keyframes up{from{opacity:0;translate:0 40px}}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ph{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:#e8eee8}
+.ph:before{content:"";position:absolute;width:66%;aspect-ratio:1;border-radius:50%;background:#ffffff75;box-shadow:0 12px 32px #0b3b2e14}
+.ph:after{content:attr(data-icon);position:relative;font-size:clamp(2.2rem,5vw,4.5rem);filter:drop-shadow(0 8px 8px #11211c18)}
+.ph[data-art]{background-position:center;background-repeat:no-repeat;background-size:cover}
+.ph[data-art]:before,.ph[data-art]:after{display:none;content:none}
+.ph[data-tone=warm]{background:linear-gradient(135deg,#f8dfc8,#fff2df)}
+.ph[data-tone=leaf]{background:linear-gradient(135deg,#d9ebd9,#f2f7e9)}
+.ph[data-tone=blue]{background:linear-gradient(135deg,#d7e8ee,#eef6f5)}
+.ph[data-tone=rose]{background:linear-gradient(135deg,#f3dfe2,#fff1e9)}
+.ph[data-tone=gold]{background:linear-gradient(135deg,#f4e8bd,#fff7df)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.tile,.box{background:#fff;color:var(--i);border:1px solid #dfe6df;border-radius:18px}.tile{overflow:hidden;display:flex;flex-direction:column;transition:.2s}.tile:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0b3b2e26}.tile .ph{height:200px}.tile>div:last-child{padding:18px;flex:1}.box{padding:28px;margin-bottom:20px}
+.dish-description{margin:.35rem 0 .75rem;color:#566;font-size:.92rem;line-height:1.45}
+.lane{background:var(--l);color:var(--g);font-weight:800;padding:8px 18px}.price{display:flex;justify-content:space-between;align-items:center;font:800 1.3rem Sora}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.cats button{display:flex;align-items:center;gap:8px;background:#fff;color:var(--i);border-color:#dfe6df;padding:5px 16px 5px 5px;border-radius:40px}.cats .ph{width:40px;height:40px;border-radius:50%}.cats .ph:before{width:72%}.cats .ph:after{font-size:1.25rem}.cats button.on{background:var(--l)}
+.tag{display:inline-block;border-radius:6px;padding:1px 9px;margin:2px;font-size:.78rem;background:#eef1ee}.pass{background:#dcf5e4;color:#0f6b3d}.trade-off{background:#ffe9dc;color:#9a3412}
+.steps{display:flex;gap:8px}.steps span{flex:1;border-top:8px solid #dfe6df;padding-top:8px;text-align:center}.steps .done{border-color:#16a34a;font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1.1fr;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #dfe6df}.split aside{background:var(--g);color:#fff;padding:56px}.split aside h2{color:var(--l);font-size:2.8rem}.split form{padding:40px 56px}
+.split label{display:block;font-weight:800;margin:14px 0 4px}.split input:not([type]),.split input[type=email],.split input[type=password],.split input[type=text],.split select{width:100%}
+.tabs{display:flex;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;font-weight:600;border:1.5px solid #cbd6cd;border-radius:8px;padding:7px 12px;cursor:pointer}.chips label:has(:checked){background:var(--l);border-color:var(--g)}
+.login .only{display:none}.err{color:var(--r);font-weight:800;min-height:1.5em}
+.chat-page{max-width:980px}
+.chat-header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.chat-panel{background:#fff;border:1px solid #dfe6df;border-radius:22px;padding:20px;box-shadow:0 18px 48px #0b3b2e0d}
+.chat-tools{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid #e8eee8}
+.chat-tools label{display:flex;align-items:center;gap:8px;font-weight:700}
+.chat-tools select{padding:8px 12px}
+.chat-tools input{width:auto}
+.chat-log{height:48vh;min-height:320px;max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px 4px;scroll-behavior:smooth}
+.chat-message{max-width:min(82%,680px);padding:13px 16px;border-radius:16px;background:#f1f5ef;white-space:pre-wrap}
+.chat-message p{margin:0}
+.chat-message.user{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:5px}
+.chat-message.assistant{align-self:flex-start;border-bottom-left-radius:5px}
+.chat-options{display:grid;gap:8px;margin-top:10px}
+.chat-option{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid #e4ebe3;border-radius:12px;padding:12px}
+.chat-option strong,.chat-option span{display:block}
+.chat-option .chat-meta{font-size:.9rem;color:#566}
+.chat-option button{padding:8px 12px;white-space:nowrap}
+.chat-compose{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:stretch}
+.chat-compose textarea{font:inherit;resize:vertical;min-height:54px;max-height:150px;padding:12px 14px;border:1.5px solid #cbd6cd;border-radius:12px}
+.chat-compose button{min-width:54px}
+.chat-hint{margin:8px 2px 0;color:#566;font-size:.88rem;min-height:1.3em}
+.chat-clear{margin-left:auto}
+button:disabled{opacity:.55;cursor:wait}
+#toast{position:fixed;top:80px;right:32px;background:var(--i);color:#fff;padding:14px 24px;border-radius:12px;z-index:9}#toast:empty{display:none}
+footer{font-size:.85rem;color:#566}
+@media(max-width:760px){body{min-width:320px}nav{padding:10px 14px;gap:8px;flex-wrap:wrap}#links{order:3;flex-basis:100%;justify-content:flex-start;overflow:auto}nav a{padding:6px 9px;white-space:nowrap}main>section,footer{padding:24px 18px}h1{font-size:3rem}.hero{grid-template-columns:1fr;gap:24px;min-height:auto}.mosaic .ph{height:150px}.chat-header{display:block}.chat-panel{padding:12px}.chat-log{height:55vh;min-height:280px}.chat-message{max-width:94%}.chat-compose{grid-template-columns:minmax(0,1fr) auto}.chat-compose textarea{grid-column:1/-1}.chat-option{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<nav><b>ForkWise</b><span id="links"></span><button class="lime" onclick="document.documentElement.classList.toggle('big')">Aa Text size</button></nav><main id="v"></main><div id="toast" role="status"></div>
+<footer>ForkWise. Illustrative food photos from <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>, and <a href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia" target="_blank" rel="noopener">Wikimedia Commons</a> may not show the exact restaurant plate. Dish descriptions are typical; recipes may vary by restaurant. See <a href="/images/dishes/credits.json" target="_blank" rel="noopener">dish photo credits</a>. Allergen tags cannot rule out kitchen cross-contact.</footer>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),base=n=>n.replace(/( \((Combo|Large|Regular|Special)\))+$/,'');
+let token=sessionStorage.fw,last,sim,cartData,order,timer,trace=[],query='spicy veg under 300 in 45 minutes',shop,chatLang='en',chatMessages=[],chatRecognition,chatPendingText='';
+const ph=(n,c='')=>`<span class="ph ${c}" data-p="${esc(base(n))}" role="img" aria-label="${esc(base(n))}"></span>`;
+const dishPhotos={
+    'aloo paratha':'dishes/aloo-paratha.jpg','bhel puri':'dishes/bhel-puri.jpg','butter chicken':'dishes/butter-chicken.jpg',
+    'chettinad chicken':'dishes/chettinad-chicken.jpg','chicken kathi roll':'dishes/chicken-kathi-roll.jpg',
+    'chilli paneer':'dishes/chilli-paneer.jpg','chocolate brownie':'dishes/chocolate-brownie.jpg',
+    'chole bhature':'dishes/chole-bhature.jpg','crab masala':'dishes/crab-masala.jpg','dabeli':'dishes/dabeli.jpg',
+    'dal makhani':'dishes/dal-makhani.jpg','egg biryani':'dishes/egg-biryani.jpg',
+    'egg fried rice':'dishes/egg-fried-rice.jpg','fish fry':'dishes/fish-fry.jpg','fruit custard':'dishes/fruit-custard.jpg',
+    'grilled chicken bowl':'dishes/grilled-chicken-bowl.jpg','gulab jamun':'dishes/gulab-jamun.jpg',
+    'hyderabadi chicken biryani':'dishes/hyderabadi-chicken-biryani.jpg','idli sambar':'dishes/idli-sambar.jpg',
+    'jeera rice':'dishes/jeera-rice.jpg','kadai paneer':'dishes/kadai-paneer.jpg',
+    'kung pao chicken':'dishes/kung-pao-chicken.jpg','lemon rice':'dishes/lemon-rice.jpg',
+    'masala dosa':'dishes/masala-dosa.jpg','medu vada':'dishes/medu-vada.jpg',
+    'millet khichdi':'dishes/millet-khichdi.jpg','mutton biryani':'dishes/mutton-biryani.jpg',
+    'mysore masala dosa':'dishes/mysore-masala-dosa.jpg','paneer biryani':'biryani.jpg',
+    'paneer butter masala':'dishes/paneer-butter-masala.jpg','paneer tikka salad':'salad.jpg','pani puri':'dishes/pani-puri.jpg',
+    'pav bhaji':'dishes/pav-bhaji.jpg','peanut chikki':'dishes/peanut-chikki.jpg',
+    'prawn curry':'dishes/prawn-curry.jpg','quinoa salad':'dishes/quinoa-salad.jpg',
+    'rasmalai':'dishes/rasmalai.jpg','rava upma':'dishes/rava-upma.jpg','rogan josh':'dishes/rogan-josh.jpg',
+    'schezwan fried rice':'dishes/schezwan-fried-rice.jpg','sprouts chaat':'salad.jpg','vada pav':'dishes/vada-pav.jpg',
+    'veg dum biryani':'biryani.jpg','veg hakka noodles':'dishes/veg-hakka-noodles.jpg',
+    'veg manchurian':'dishes/veg-manchurian.jpg','veg thali (coastal)':'thali.jpg'
+};
+function foodPhoto(name){return dishPhotos[base(name).toLowerCase()]||'thali'}
+const dishDescriptions={
+    'aloo paratha':'Pan-cooked flatbread filled with seasoned potato, often served with yogurt or pickle.',
+    'bhel puri':'A crisp, tangy snack of puffed rice, chutneys, vegetables and crunchy toppings.',
+    'butter chicken':'Tender chicken in a creamy tomato-based sauce with warming spices.',
+    'chettinad chicken':'South Indian chicken prepared with a bold, pepper-forward spice blend.',
+    'chicken kathi roll':'Seasoned chicken wrapped in flatbread with onions and chutney.',
+    'chilli paneer':'Paneer tossed in a savoury Indo-Chinese chilli sauce with vegetables.',
+    'chocolate brownie':'A dense chocolate dessert with a soft, fudgy centre.',
+    'chole bhature':'Spiced chickpeas served with large, deep-fried bread.',
+    'crab masala':'Crab cooked in a rich, spiced masala sauce.',
+    'dabeli':'A toasted bun filled with spiced potato, chutney and crunchy toppings.',
+    'dal makhani':'Slow-cooked lentils finished in a creamy, buttery North Indian style.',
+    'egg biryani':'Fragrant layered rice cooked with spiced egg and aromatic herbs.',
+    'egg fried rice':'Wok-tossed rice with egg, vegetables and savoury seasoning.',
+    'fish fry':'Fish coated in spices and fried until crisp on the outside.',
+    'fruit custard':'Chilled custard mixed with pieces of fruit.',
+    'grilled chicken bowl':'Grilled chicken served with a base and fresh bowl toppings.',
+    'gulab jamun':'Soft milk-based dumplings soaked in fragrant sugar syrup.',
+    'hyderabadi chicken biryani':'Layered chicken and rice with a distinctive aromatic spice blend.',
+    'idli sambar':'Steamed rice-and-lentil cakes served with a savoury lentil stew.',
+    'jeera rice':'Steamed rice tempered with cumin for a warm, aromatic flavour.',
+    'kadai paneer':'Paneer and peppers simmered in a bold tomato-based kadai masala.',
+    'kung pao chicken':'Stir-fried chicken with vegetables and a savoury sweet-spicy sauce.',
+    'lemon rice':'South Indian rice brightened with lemon, mustard seeds and curry leaves.',
+    'masala dosa':'A crisp rice-and-lentil crepe filled with spiced potato.',
+    'medu vada':'Crisp lentil fritters, commonly served with chutney or sambar.',
+    'millet khichdi':'A comforting one-pot millet and lentil dish with gentle spices.',
+    'mutton biryani':'Aromatic rice layered with spiced mutton and herbs.',
+    'mysore masala dosa':'A crisp dosa with spicy chutney and seasoned potato filling.',
+    'paneer biryani':'Fragrant spiced rice layered with paneer and herbs.',
+    'paneer butter masala':'Paneer cubes in a creamy tomato and butter gravy.',
+    'paneer tikka salad':'Fresh salad greens topped with spiced grilled paneer.',
+    'pani puri':'Crisp puris served with tangy filling and seasoned water.',
+    'pav bhaji':'Buttery mashed vegetable curry served with toasted pav.',
+    'peanut chikki':'A crisp sweet made by binding peanuts with jaggery.',
+    'prawn curry':'Prawns simmered in a spiced curry sauce.',
+    'quinoa salad':'Quinoa tossed with vegetables and a light dressing.',
+    'rasmalai':'Soft milk dumplings served in chilled, cardamom-saffron milk.',
+    'rava upma':'Savoury semolina cooked with vegetables and South Indian spices.',
+    'rogan josh':'An aromatic, slow-cooked mutton curry with a rich spice base.',
+    'schezwan fried rice':'Wok-tossed rice with vegetables and a spicy Schezwan-style sauce.',
+    'sprouts chaat':'Sprouted legumes tossed with chutneys, vegetables and crunchy toppings.',
+    'vada pav':'A spiced potato fritter tucked into a bun with chutneys.',
+    'veg dum biryani':'Fragrant vegetable rice cooked dum-style with herbs and spices.',
+    'veg hakka noodles':'Wok-tossed noodles with vegetables and savoury seasoning.',
+    'veg manchurian':'Vegetable dumplings coated in a savoury Indo-Chinese sauce.',
+    'veg thali (coastal)':'A regional platter with rice, vegetables and coastal-style sides.'
+};
+function dishDescription(name){return dishDescriptions[base(name).toLowerCase()]||'Ask the restaurant for preparation details.'}
+
+function paint(){document.querySelectorAll('[data-p]').forEach(el=>{const file=foodPhoto(el.dataset.p);el.dataset.art=file;el.style.backgroundImage=`url('/images/${file}?v=5')`})}
+const toast=m=>{$('toast').textContent=m;setTimeout(()=>$('toast').textContent='',4000)};
+async function api(url,body,method='POST'){const r=await fetch(url,{method,headers:{'Content-Type':'application/json',...token&&{Authorization:'Bearer '+token}},body:body?JSON.stringify(body):undefined});const j=await r.json();if(j.error){toast(j.error.message);if(r.status===401&&!url.startsWith('/api/auth/')){signed('');location.hash='#/signin'}}return j}
+async function tool(name,args={}){const t=performance.now();const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream',Authorization:'Bearer '+token},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});const x=(await r.json()).result;let d=x?.structuredContent??JSON.parse(x?.content?.[0]?.text||'{"error":{"message":"Tool call failed"}}');d=d.result??d;trace.unshift(`${d.error?'Blocked':'Done'}: ${name} ${JSON.stringify(args).slice(0,60)} (${Math.round(performance.now()-t)} ms)`);if(d.error){toast(d.error.message);if(/TOKEN|AUTH/.test(d.error.code)){signed('');location.hash='#/signin'}}return d}
+function signed(t){token=t;t?sessionStorage.fw=t:delete sessionStorage.fw}
+const head=(t,s)=>`<section class="dark"><h2>${t}</h2><p>${s}</p></section>`;
+const card=x=>`<article class="tile">${x.lane?`<div class="lane">${x.lane}</div>`:''}${ph(x.name)}<div><h3>${esc(x.name)}</h3><p class="dish-description">${esc(dishDescription(x.name))}</p><p>${esc(x.restaurant||'')}<br>★ ${x.rating}${x.eta?`, ${x.eta} min`:`, spice ${x.spice_level}/5`}</p>${x.passport?`<p>${Object.entries(x.passport).map(([k,v])=>`<span class="tag ${v}">${k}: ${v}</span>`).join('')}</p>`:''}<div class="price">₹${x.total||x.price}<button onclick="addDish('${x.dish_id||x.id}',${x.lane?last.intent.qty:1})">Add</button></div></div></article>`;
+let cat,f={q:'',city:'Bengaluru',veg:'',dish:'',sort:'rating',n:24};
+async function load(){cat??=await (await fetch('/api/catalog')).json();cat.by??=Object.fromEntries(cat.restaurants.map(r=>[r.id,r]))}
+const cats=()=>['Masala Dosa','Hyderabadi Chicken Biryani','Butter Chicken','Paneer Butter Masala','Veg Hakka Noodles','Pav Bhaji','Idli Sambar','Gulab Jamun','Chocolate Brownie','Prawn Curry'].map(n=>`<button class="${f.dish===n?'on':''}" onclick="choose('${n}')">${ph(n)}${n.replace('Hyderabadi Chicken ','')}</button>`).join('');
+function choose(n){f.dish=f.dish===n?'':n;f.n=24;location.hash==='#/explore'?render():location.hash='#/explore'}
+const shopCard=r=>`<a class="tile" style="text-decoration:none" href="#/menu" onclick="shop='${r.id}'">${ph({'South Indian':'Masala Dosa',Chinese:'Veg Hakka Noodles','Street Food':'Pav Bhaji',Healthy:'Sprouts Chaat','North Indian':'Butter Chicken',Seafood:'Fish Fry',Biryani:'Mutton Biryani',Desserts:'Rasmalai'}[r.cuisine])}<div><h3>${esc(r.name)}</h3>★ ${r.rating}, ${r.cuisine}</div></a>`;
+function renderDishList(keep){if(!keep)f.n=24;const q=f.q.toLowerCase(),a=cat.dishes.filter(d=>{const r=cat.by[d.restaurant_id];return r.city===f.city&&r.is_open&&(!f.veg||(f.veg==='jain'?d.jain_friendly:d.veg_type===f.veg))&&(!f.dish||base(d.name)===f.dish)&&(!q||(d.name+' '+r.name).toLowerCase().includes(q))}).sort((a,b)=>f.sort==='rating'?b.rating-a.rating:a[f.sort]-b[f.sort]);$('count').textContent=a.length+' dishes';$('list').innerHTML=a.slice(0,f.n).map(d=>card({...d,restaurant:cat.by[d.restaurant_id].name})).join('')||'No dishes match. Clear a filter.';$('more').hidden=a.length<=f.n;paint()}
+const pages={
+home:async()=>{await load();const top=cat.restaurants.filter(r=>r.city===f.city&&r.is_open).sort((a,b)=>b.rating-a.rating).slice(0,8);return `<section class="hero"><div><h1>Stop scrolling. Start eating.</h1><p style="font-size:1.25rem">ForkWise compares ${cat.dishes.length} dishes against your budget, time and diet, then shows you three good choices.</p><p class="row"><a class="btn" href="#/decide">Find my meal</a><button class="lime" onclick="demo()">Try as guest</button></p></div><div class="mosaic">${['Butter Chicken','Masala Dosa','Pav Bhaji','Rasmalai'].map(n=>ph(n)).join('')}</div></section><section class="steps3">${[['1. Say it','“Veg under ₹300 in 45 minutes.”'],['2. Compare','Best overall, fastest and best value, with reasons.'],['3. Approve','Nothing is ordered until you say yes.']].map(([a,b])=>`<div class="box"><h3>${a}</h3>${b}</div>`).join('')}</section><section><h2>Browse by craving</h2><div class="cats">${cats()}</div><h2>Top rated in ${f.city}</h2><div class="grid">${top.map(shopCard).join('')}</div></section>`},
+explore:async()=>{await load();return `<section><h2>Explore every dish</h2><div class="row"><input class="grow" placeholder="Search dish or restaurant" aria-label="Search" value="${esc(f.q)}" oninput="f.q=this.value;renderDishList()"><select aria-label="City" onchange="f.city=this.value;renderDishList()">${[...new Set(cat.restaurants.map(r=>r.city))].map(c=>`<option ${c===f.city?'selected':''}>${c}</option>`).join('')}</select><select aria-label="Food type" onchange="f.veg=this.value;renderDishList()">${[['','All food'],['veg','Veg'],['jain','Jain'],['egg','Egg'],['nonveg','Non-veg']].map(([v,t])=>`<option value="${v}" ${v===f.veg?'selected':''}>${t}</option>`).join('')}</select><select aria-label="Sort" onchange="f.sort=this.value;renderDishList()">${[['rating','Top rated'],['price','Lowest price'],['prep_minutes','Quickest to cook']].map(([v,t])=>`<option value="${v}" ${v===f.sort?'selected':''}>${t}</option>`).join('')}</select></div><div class="cats" style="margin-top:14px">${cats()}</div><p id="count"></p><div class="grid" id="list"></div><p><button id="more" class="o" onclick="f.n+=24;renderDishList(1)">Show more</button></p></section>`},
+chat:()=>`<section class="chat-page"><div class="chat-header"><div><h2 id="chat-title">Meal chat</h2><p id="chat-description">Tell me what you’re craving, your budget, or food rules. I’ll find safe options from the menu.</p></div></div><div class="chat-panel"><div class="chat-tools"><label><span id="chat-language-label">Language</span><select id="chat-language" onchange="changeChatLanguage()"><option value="en">English</option><option value="hi">हिन्दी</option></select></label><label><input id="chat-speak" type="checkbox"><span id="chat-speak-label">Read replies aloud</span></label><button class="o chat-clear" id="chat-clear" onclick="clearChat()">Clear chat</button></div><div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="chat-compose"><textarea id="chat-input" aria-label="Message" placeholder="Try: veg under ₹300, ready in 30 minutes" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea><button class="o" id="chat-mic" aria-label="Speak your request" onclick="voiceInput()">🎙️</button><button id="chat-send" onclick="sendChat()">Send</button></div><p id="chat-hint" class="chat-hint" role="status"></p></div></section>`,
+decide:()=>head('What are you hungry for?','Say it the way you would to a friend.')+`<section><div class="row"><input id="q" class="grow" value="${esc(query)}" aria-label="Your request" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Find my meal</button></div><div id="out" style="margin-top:24px"></div></section>`,
+restaurants:async()=>{const r=await tool('search_restaurants',{});return head('Restaurants near you','Open now in your city.')+`<section><div class="grid">${(r.restaurants||[]).map(x=>`<a class="tile" style="text-decoration:none" href="#/menu" onclick="shop='${x.id}'">${ph({'South Indian':'Masala Dosa',Chinese:'Veg Hakka Noodles','Street Food':'Pav Bhaji',Healthy:'Sprouts Chaat','North Indian':'Butter Chicken',Seafood:'Fish Fry',Biryani:'Mutton Biryani',Desserts:'Rasmalai'}[x.cuisine])}<div><h3>${esc(x.name)}</h3>${x.cuisine}, rated ${x.rating}, from ${x.fastest_eta} min</div></a>`).join('')}</div></section>`},
+menu:async()=>{if(!shop){location.hash='#/restaurants';return''}const r=await tool('get_menu',{restaurant_id:shop});return head('Menu','Items that break your food rules are blocked when you add them.')+`<section><div class="grid">${(r.dishes||[]).map(card).join('')}</div></section>`},
+cart:async()=>{const c=cartData=await tool('view_cart');return head('Your cart',c.restaurant?esc(c.restaurant):'Nothing here yet.')+`<section>${c.items?.length?`<div class="grid">${c.items.map(i=>`<article class="tile">${ph(i.name)}<div><h3>${esc(i.name)}</h3><p>${esc(i.restaurant)} · ₹${i.line_total}</p><label>Quantity (0 removes) <input type="number" min="0" max="50" value="${i.quantity}" onchange="pick('${i.dish_id}',+this.value)"></label></div></article>`).join('')}</div><h2 style="margin-top:30px">₹${c.total}, about ${c.eta} min</h2><div class="row"><button onclick="review()">Preview order</button><a class="btn" href="#/explore">Add more items</a><a class="btn" href="#/chat">Meal chat</a></div><div id="pre"></div>`:'<a class="btn" href="#/decide">Find a meal</a> <a class="btn" href="#/trust">How ordering works</a>'}</section>`},
+orders:()=>head('Track your order','Updates every 5 seconds.')+`<section>${order?`<div class="box"><h3>Order ${order.order_id}: ₹${order.total}</h3><div class="steps">${['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED'].map((s,n,a)=>`<span class="${n<=a.indexOf(order.status)?'done':''}">${s.replaceAll('_',' ').toLowerCase()}</span>`).join('')}</div><p>Status: <b>${order.status.replaceAll('_',' ').toLowerCase()}</b></p>${['PLACED','ACCEPTED'].includes(order.status)?'<button class="o" onclick="cancelIt()">Cancel order</button>':''}</div>`:'No order in this visit yet.'}</section>`,
+profile:async()=>{const p=await api('/api/profile',null,'GET');return head('Your food rules',esc(p.email||''))+`<section><div class="box row"><label>Diet <select id="diet">${['veg','jain','eggetarian','nonveg'].map(d=>`<option ${d===p.diet?'selected':''}>${d}</option>`).join('')}</select></label><label>Allergens <input id="al" value="${esc(p.allergens?.join(', '))}"></label><label>Budget ₹ <input id="bu" type="number" value="${p.budget}"></label><label>Address <input id="ad" value="${esc(p.address)}"></label><button onclick="save({diet:$('diet').value,allergens:$('al').value.split(',').map(s=>s.trim()).filter(Boolean),budget:+$('bu').value,address:$('ad').value})">Save rules</button></div><div class="box"><h3>Meal memory</h3><label><input type="checkbox" ${p.memory?'checked':''} onchange="save({memory:this.checked})"> Remember my orders to suggest variety</label><p>${esc(p.history?.join(', ')||'Nothing remembered.')}</p><button class="o" onclick="save({clear_history:true})">Clear history</button> <button class="o" onclick="logout()">Log out</button></div></section>`},
+trust:()=>head('Ordering you can check','What happens between “add” and “delivered”.')+`<section>${[['Rules first','Diet, allergens and closed restaurants are checked in server code at add, preview and order.'],['Preview','You get a confirmation that lasts 5 minutes and works once.'],['Approval','If the cart, price or your rules change, the old confirmation stops working. Above ₹2,000 you confirm twice.'],['Delivery','You can cancel until the kitchen starts preparing.']].map(([a,b],n)=>`<div class="box"><h3>${n+1}. ${a}</h3>${b}</div>`).join('')}<div class="box"><h3>Tool calls this visit</h3>${trace.map(esc).join('<br>')||'None yet.'}</div></section>`,
+signin:()=>`<section><div class="split"><aside><h2>Your table is ready.</h2><p>Set your diet and allergies once. Every suggestion will respect them.</p><p>No time? Use guest mode.</p><button class="lime" onclick="demo()">Continue as guest</button></aside><form id="form" onsubmit="event.preventDefault();enter()" novalidate><div class="tabs"><button type="button" id="t-signup" onclick="mode('signup')">Create account</button><button type="button" id="t-login" class="o" onclick="mode('login')">Log in</button></div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="pw">Password (at least 8 characters)</label><input id="pw" type="password"><label style="font-weight:600"><input type="checkbox" onchange="$('pw').type=this.checked?'text':'password'"> Show password</label><div class="only"><label for="city">City</label><select id="city">${['Bengaluru','Mumbai','Delhi','Hyderabad','Chennai','Pune'].map(c=>`<option>${c}</option>`).join('')}</select><label>Diet</label><div class="chips">${[['veg','Vegetarian'],['jain','Jain'],['eggetarian','Veg and egg'],['nonveg','Everything']].map(([v,t],n)=>`<label><input type="radio" name="diet" value="${v}" ${n?'':'checked'}> ${t}</label>`).join('')}</div><label>Allergies</label><div class="chips">${['peanut','tree_nut','dairy','gluten','egg','soy','shellfish'].map(a=>`<label><input type="checkbox" class="al" value="${a}"> ${a.replace('_',' ')}</label>`).join('')}</div></div><p class="err" id="err" role="alert"></p><button id="go">Create my account</button></form></div></section>`};
+const chatCopy={
+en:{title:'Meal chat',description:'Tell me what you’re craving, your budget, or food rules. I’ll find safe options from the menu.',language:'Language',speak:'Read replies aloud',clear:'Clear chat',greeting:'Hi! I can help find a meal. Tell me a dish or cuisine, your budget, or how soon you need it.',placeholder:'Try: veg under ₹300, ready in 30 minutes',send:'Send',mic:'Speak your request',hint:'Rule-based meal helper. Voice input needs microphone permission.',unsupported:'Voice input is not supported in this browser. You can type your request.',permissionDenied:'Microphone access is blocked. Open this site’s browser permissions, set Microphone to Allow, and reload.',microphoneMissing:'No microphone was found. Connect a microphone and try again.',microphoneBusy:'The microphone is busy or unavailable to this browser. Close other apps using it and retry.',insecure:'Voice input needs a secure page. Use this site on localhost or HTTPS.',listening:'Listening… speak now.',voiceError:'Voice input failed. Check microphone access and try again.',speechUnsupported:'Spoken replies are not supported in this browser.',answer:r=>r.ask?r.ask:r.notice?`${r.notice} Here are my picks:`:`I found ${r.eligible} options that fit your food rules. Here are my top picks:`,add:'Add',minutes:'min'},
+hi:{title:'भोजन चैट',description:'अपनी पसंद, बजट या खाने से जुड़े नियम बताएं। मैं मेन्यू से उपयुक्त विकल्प ढूँढूँगा।',language:'भाषा',speak:'जवाब बोलकर सुनाएँ',clear:'चैट साफ़ करें',greeting:'नमस्ते! पसंदीदा डिश या व्यंजन, बजट, या खाने का समय बताइए। मैं उपयुक्त विकल्प ढूँढने में मदद करूँगा।',placeholder:'उदाहरण: ₹300 तक शाकाहारी खाना, 30 मिनट में',send:'भेजें',mic:'अपनी पसंद बोलें',hint:'नियम-आधारित भोजन सहायक। आवाज़ के लिए माइक्रोफ़ोन अनुमति चाहिए।',unsupported:'इस ब्राउज़र में आवाज़ इनपुट उपलब्ध नहीं है। आप लिखकर पूछ सकते हैं।',permissionDenied:'इस साइट के लिए माइक्रोफ़ोन बंद है। ब्राउज़र साइट सेटिंग में Microphone को Allow करें और पेज फिर खोलें।',microphoneMissing:'माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन जोड़कर फिर कोशिश करें।',microphoneBusy:'माइक्रोफ़ोन व्यस्त है या इस ब्राउज़र को उपलब्ध नहीं है। इसका उपयोग कर रहे दूसरे ऐप बंद करके फिर कोशिश करें।',insecure:'आवाज़ इनपुट के लिए सुरक्षित पेज चाहिए। localhost या HTTPS इस्तेमाल करें।',listening:'सुन रहा हूँ… अब बोलें।',voiceError:'आवाज़ इनपुट नहीं हो पाया। माइक्रोफ़ोन अनुमति जाँचकर फिर कोशिश करें।',speechUnsupported:'इस ब्राउज़र में जवाब बोलकर सुनाना उपलब्ध नहीं है।',answer:r=>{if(!r.ask)return r.notice?'आपकी शर्तों में सही विकल्प नहीं मिला। ये दूसरे विकल्प आपके खाने के नियम, बजट और समय से मेल खाते हैं।':`आपकी खाने की पसंद के अनुसार ${r.eligible} उपयुक्त विकल्प मिले। ये सबसे अच्छे सुझाव हैं:`;if(r.eligible===undefined)return 'कृपया अपना पसंदीदा व्यंजन, बजट या समय थोड़ा स्पष्ट करें।';const i=r.intent||{},target=i.dish||(i.cuisine==='desserts'?'मिठाई':i.cuisine),limits=[i.max_total&&`₹${i.max_total}`,i.max_eta&&`${i.max_eta} मिनट`].filter(Boolean).join(' और ');return `${target?target+' के लिए ':''}${limits?limits+' में ':''}कोई विकल्प नहीं मिला। बजट बढ़ाएँ, अधिक समय दें या दूसरी डिश पूछें।`},add:'कार्ट में जोड़ें',minutes:'मिनट'}
+};
+function translateHindiMealText(text){
+    let query=text.replace(/(\d{1,3})\s*मिनट(?:\s*(?:से कम|से नीचे|के अंदर|तक))?/g,'$1 min');
+    query=query.replace(/(?:₹\s*)?(\d{2,5})\s*(?:रुपये|रुपए|रु)?\s*(?:से कम|से नीचे|के अंदर|तक)/g,'under ₹$1');
+    for(const [pattern,replacement] of [
+        [/कम तीखा|कम मसालेदार/g,'mild'],[/शाकाहारी|शाकाहार|वेजिटेरियन|वेज/g,'veg'],
+        [/नॉन[\s-]?वेज|मांसाहारी/g,'nonveg'],[/जैन/g,'jain'],[/चिकन/g,'chicken'],
+        [/बिरयानी/g,'biryani'],[/दक्षिण भारतीय|डोसा/g,'south indian'],
+        [/चाइनीज़|चाइनीज|चीनी/g,'chinese'],[/मिठाई|डेज़र्ट|डेजर्ट/g,'dessert'],
+        [/मसालेदार|तीखा/g,'spicy'],[/मिनट/g,'min'],[/दूध/g,'dairy'],
+        [/मूंगफली/g,'peanut'],[/अंडा/g,'egg'],[/समुद्री भोजन|मछली|झींगा/g,'seafood']
+    ]) query=query.replace(pattern,replacement);
+    return query;
+}
+function chatAnswer(result){return chatCopy[chatLang].answer(result)}
+function renderChat(){
+    const log=$('chat-log');
+    if(!log)return;
+    const copy=chatCopy[chatLang];
+    $('chat-title').textContent=copy.title;
+    $('chat-description').textContent=copy.description;
+    $('chat-language-label').textContent=copy.language;
+    $('chat-speak-label').textContent=copy.speak;
+    $('chat-clear').textContent=copy.clear;
+    $('chat-send').textContent=copy.send;
+    $('chat-mic').setAttribute('aria-label',copy.mic);
+    $('chat-input').placeholder=copy.placeholder;
+    $('chat-hint').textContent=copy.hint;
+    $('chat-language').value=chatLang;
+    const messages=[{role:'assistant',text:copy.greeting},...chatMessages];
+    log.innerHTML=messages.map(message=>{
+        const options=message.result?.lanes?.length?`<div class="chat-options">${message.result.lanes.map(item=>`<div class="chat-option"><div><span class="lane">${esc(chatLang==='hi'?({'Best overall':'सबसे अच्छा','Fastest':'सबसे तेज़','Best value':'सबसे किफ़ायती'}[item.lane]||item.lane):item.lane)}</span><strong>${esc(item.name)}</strong><span class="chat-meta">${esc(item.restaurant)} · ₹${item.total} · ${item.eta} ${copy.minutes} · ★ ${item.rating}</span></div><button onclick="addDish('${item.dish_id}',${message.result.intent.qty})">${copy.add}</button></div>`).join('')}</div>`:'';
+        return `<div class="chat-message ${message.role}"><p>${esc(message.text)}</p>${options}</div>`;
+    }).join('');
+    log.scrollTop=log.scrollHeight;
+    paint();
+}
+function changeChatLanguage(){chatLang=$('chat-language').value;document.documentElement.lang=chatLang;renderChat()}
+function clearChat(){chatMessages=[];chatPendingText='';renderChat()}
+async function sendChat(){
+    const input=$('chat-input'),text=input.value.trim();
+    if(!text)return;
+    input.value='';
+    chatMessages.push({role:'user',text});
+    renderChat();
+    const send=$('chat-send');
+    send.disabled=true;
+    try{
+        const requestText=chatLang==='hi'?translateHindiMealText(text):text;
+        const fullRequest=chatPendingText?`${chatPendingText} ${requestText}`:requestText;
+        const result=await api('/api/decide',{text:fullRequest});
+        if(result.error){
+            if(location.hash==='#/chat')chatMessages.push({role:'assistant',text:result.error.message});
+        }else{
+            last=result;
+            chatPendingText=result.ask?fullRequest:'';
+            chatMessages.push({role:'assistant',text:chatAnswer(result),result:result.ask?null:result});
+            speakChatReply(chatAnswer(result));
+        }
+    }catch(error){
+        chatMessages.push({role:'assistant',text:chatLang==='hi'?'सर्वर से जवाब नहीं मिला। कृपया फिर कोशिश करें।':'I could not reach the server. Please try again.'});
+    }finally{
+        if($('chat-send'))$('chat-send').disabled=false;
+        renderChat();
+    }
+}
+async function voiceInput(){
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const hint=$('chat-hint'),copy=chatCopy[chatLang];
+    if(!SpeechRecognition){hint.textContent=copy.unsupported;return}
+    if(!window.isSecureContext){hint.textContent=copy.insecure;return}
+    if(!navigator.mediaDevices?.getUserMedia){hint.textContent=copy.unsupported;return}
+    try{
+        const permission=await navigator.permissions?.query({name:'microphone'}).catch(()=>null);
+        if(permission?.state==='denied'){hint.textContent=copy.permissionDenied;return}
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        stream.getTracks().forEach(track=>track.stop());
+    }catch(error){
+        hint.textContent=['NotFoundError','DevicesNotFoundError'].includes(error.name)?copy.microphoneMissing:
+            ['NotAllowedError','PermissionDeniedError'].includes(error.name)?copy.permissionDenied:
+            ['NotReadableError','TrackStartError'].includes(error.name)?copy.microphoneBusy:copy.voiceError;
+        return;
+    }
+    const recognition=new SpeechRecognition();
+    chatRecognition=recognition;
+    recognition.lang=chatLang==='hi'?'hi-IN':'en-IN';
+    recognition.interimResults=false;
+    recognition.maxAlternatives=1;
+    recognition.onstart=()=>{hint.textContent=copy.listening};
+    recognition.onresult=event=>{$('chat-input').value=event.results[0][0].transcript;sendChat()};
+    recognition.onerror=event=>{
+        hint.textContent=['not-allowed','service-not-allowed'].includes(event.error)?copy.permissionDenied:
+            event.error==='audio-capture'?copy.microphoneMissing:
+            event.error==='no-speech'?copy.listening:copy.voiceError;
+    };
+    recognition.onend=()=>{if(chatRecognition===recognition){chatRecognition=null;if(hint.textContent===copy.listening)hint.textContent=copy.hint}};
+    try{recognition.start()}catch(error){hint.textContent=copy.voiceError}
+}
+function speakChatReply(text){
+    if(!$('chat-speak')?.checked)return;
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('chat-hint').textContent=chatCopy[chatLang].speechUnsupported;return}
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang=chatLang==='hi'?'hi-IN':'en-IN';
+    window.speechSynthesis.speak(utterance);
+}
+async function render(){let k=location.hash.slice(2)||'home';if(!pages[k])k='home';if(!token&&!['home','explore','trust','signin'].includes(k))k='signin';document.documentElement.lang=k==='chat'?chatLang:'en';
+$('links').innerHTML=[['home','Home','🏠'],['explore','Menu','🔍'],['chat','Meal chat','💬'],['decide','Help me pick','✨'],['cart','Cart','🛒'],['orders','Orders','🛵'],[token?'profile':'signin',token?'Profile':'Sign in','👤']].map(([a,b,c])=>`<a href="#/${a}" class="${a===k?'on':''}">${b}</a>`).join('');
+$('v').innerHTML=await pages[k]();kind='signup';if(k==='chat')renderChat();if(k==='decide'&&last)show(last);if(k==='explore')renderDishList(1);paint()}
+onhashchange=()=>{scrollTo(0,0);render()};
+let kind='signup';
+function mode(k){kind=k;$('form').classList.toggle('login',k==='login');$('t-signup').className=k==='signup'?'':'o';$('t-login').className=k==='login'?'':'o';$('go').textContent=k==='login'?'Log in':'Create my account';$('err').textContent=''}
+async function enter(){const email=$('email').value.trim().toLowerCase(),password=$('pw').value,say=m=>$('err').textContent=m;if(!/^\S+@\S+\.\S+$/.test(email))return say('Type a full email address, like you@example.com.');if(password.length<8)return say('Your password needs at least 8 characters.');const button=$('go'),credentials={email,password},body=kind==='signup'?{...credentials,city:$('city').value,diet:document.querySelector('[name=diet]:checked')?.value,allergens:[...document.querySelectorAll('.al:checked')].map(x=>x.value)}:credentials;say('Please wait…');button.disabled=true;try{await start(kind,body)}finally{button.disabled=false}}
+async function demo(){const r=()=>crypto.getRandomValues(new Uint32Array(1))[0].toString(36);await start('signup',{email:`guest-${r()}@demo.local`,password:r()+r()+'-guest',city:f.city,diet:'veg',allergens:[]});toast('Guest mode: vegetarian, no allergies listed. Change this in Profile.')}
+async function start(k,body){try{const j=await api('/api/auth/'+k,body);if(j.error){if($('err'))$('err').textContent=j.error.message;return}signed(j.token);last=cartData=order=null;f.city=(await api('/api/profile',null,'GET')).city;location.hash='#/decide'}catch(e){const m='The server did not answer. Check the terminal running uvicorn, then reload.';$('err')?$('err').textContent=m:toast(m)}}
+async function logout(){await api('/api/auth/logout',{});signed('');last=cartData=order=null;trace=[];clearInterval(timer);location.hash='#/home'}
+async function save(b){if(!(await api('/api/profile',b,'PATCH')).error){last=null;toast('Saved');render()}}
+async function ask(){query=$('q').value;const m=query.match(/^make it (\w+)/i);if(m){const c=await tool('view_cart'),n={one:1,two:2,three:3,four:4}[m[1]]||+m[1];return c.items?.length&&n?pick(c.items.at(-1).dish_id,n):toast('Add a dish first, then change the quantity.')}const r=await api('/api/decide',{text:query});if(!r.error){last=r;show(r);paint()}}
+function show(r,note=''){if(r.ask)return $('out').innerHTML=`<div class="box">${esc(r.ask)}</div>`;const i=r.intent;$('out').innerHTML=`<div class="box"><h3>Your meal mission</h3><span class="tag pass">${i.diet}</span>${i.allergens.map(a=>`<span class="tag pass">no ${a}</span>`).join('')}<span class="tag">${i.max_total?'under ₹'+i.max_total:'profile budget'}</span><span class="tag">${i.max_eta?'within '+i.max_eta+' min':'any time'}</span><p>${r.alternative?'No safe exact match, so these are alternatives. ':''}${r.eligible} dishes pass.</p><div class="row">What if <button class="o" onclick="whatIf({max_total:${(i.max_total||300)+50}})">budget is ₹${(i.max_total||300)+50}</button><button class="o" onclick="whatIf({max_eta:${(i.max_eta||30)+10}})">I wait ${(i.max_eta||30)+10} min</button><button class="o" onclick="whatIf({spicy:${!i.spicy}})">${i.spicy?'it’s milder':'it’s spicier'}</button><select aria-label="Try another cuisine" onchange="whatIf({cuisine:this.value})"><option>another cuisine</option>${['south indian','north indian','chinese','biryani','street food','healthy','desserts','seafood'].map(c=>`<option>${c}</option>`).join('')}</select></div>${note}</div><div class="grid">${r.lanes.map(card).join('')||'Nothing passes. Raise the budget or allow more time.'}</div>`;paint()}
+async function whatIf(w){const old=last;sim=await api('/api/decide',{text:query,what_if:w});if(sim.error)return;const keep=last;last=sim;show(sim,`<p><b>Simulation only.</b> Eligible dishes ${old.eligible} → ${sim.eligible}. Cart unchanged.</p><button onclick="show(last)">Apply</button> <button class="o" onclick="undo()">Discard</button>`);sim=keep}
+function undo(){last=sim;show(last)}
+async function pick(id,q){if(!token){toast('Sign in to add to your cart');return location.hash='#/signin'}const c=await tool('add_to_cart',{dish_id:id,quantity:q});if(c.error)return;toast('Cart updated');location.hash==='#/cart'?render():location.hash='#/cart'}
+async function addDish(id,q=1){if(!token){toast('Sign in to add to your cart');return location.hash='#/signin'}const c=await tool('view_cart');if(c.error)return;const quantity=(c.items?.find(i=>i.dish_id===id)?.quantity||0)+q;if(quantity>50)return toast('Maximum quantity is 50 per dish.');const updated=await tool('add_to_cart',{dish_id:id,quantity});if(updated.error)return;toast('Item added to cart');location.hash==='#/cart'?render():location.hash='#/cart'}
+async function review(){const p=await tool('preview_order');if(p.error)return;$('pre').innerHTML=`<div class="box" style="margin-top:20px"><h3>Approve this order?</h3>${p.items.map(i=>`<div>${i.quantity} × ${esc(i.name)} — ${esc(i.restaurant)}</div>`).join('')}<p><b>₹${p.total}</b>, up to ${p.eta} min</p><p>${p.note}</p>${p.needs_high_value_confirmation?'<label><input type="checkbox" id="high"> I confirm spending above ₹2,000</label><br>':''}<button onclick="buy('${p.confirmation_id}')">Yes, place order</button></div>`}
+async function buy(id){const o=await tool('place_order',{confirmation_id:id,confirm_high_value:!!$('high')?.checked});if(o.error)return;order=o;location.hash='#/orders';clearInterval(timer);timer=setInterval(async()=>{const s=await tool('track_order',{order_id:order.order_id});if(s.error)return clearInterval(timer);order=s;if(['DELIVERED','CANCELLED'].includes(s.status))clearInterval(timer);if(location.hash==='#/orders')render()},5000)}
+async function cancelIt(){const o=await tool('cancel_order',{order_id:order.order_id});if(!o.error){order=o;clearInterval(timer);render()}}
+render();
+if(location.protocol==='file:')document.body.insertAdjacentHTML('afterbegin','<p class="box err">Sign up will not work from a double-clicked file. Run the server and open http://localhost:8000</p>');
+</script></html>

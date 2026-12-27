@@ -1,0 +1,294 @@
+{
+ "summary": {
+  "date": "2026-12-27",
+  "model": "rule-based parser (no LLM)",
+  "dataset": "twiggy_genie_v1",
+  "cost": 0,
+  "passed": 40,
+  "total": 40,
+  "avg_tool_calls": 2.4,
+  "mean_seconds": 0.015
+ },
+ "results": [
+  {
+   "id": 1,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.027
+  },
+  {
+   "id": 2,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 3,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.018
+  },
+  {
+   "id": 4,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.003
+  },
+  {
+   "id": 5,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 6,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.004
+  },
+  {
+   "id": 7,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.014
+  },
+  {
+   "id": 8,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 9,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 10,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 11,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.003
+  },
+  {
+   "id": 12,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 13,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 14,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 15,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.021
+  },
+  {
+   "id": 16,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.014
+  },
+  {
+   "id": 17,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.018
+  },
+  {
+   "id": 18,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.003
+  },
+  {
+   "id": 19,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.017
+  },
+  {
+   "id": 20,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 21,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.014
+  },
+  {
+   "id": 22,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 23,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 24,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 25,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.004
+  },
+  {
+   "id": 26,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.017
+  },
+  {
+   "id": 27,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 28,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 29,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.018
+  },
+  {
+   "id": 30,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.015
+  },
+  {
+   "id": 31,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.04
+  },
+  {
+   "id": 32,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.014
+  },
+  {
+   "id": 33,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.026
+  },
+  {
+   "id": 34,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.007
+  },
+  {
+   "id": 35,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.026
+  },
+  {
+   "id": 36,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.016
+  },
+  {
+   "id": 37,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.019
+  },
+  {
+   "id": 38,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.018
+  },
+  {
+   "id": 39,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 0,
+   "seconds": 0.003
+  },
+  {
+   "id": 40,
+   "passed": true,
+   "problems": [],
+   "tool_calls": 3,
+   "seconds": 0.017
+  }
+ ]
+}
