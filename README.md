@@ -35,13 +35,17 @@ Local accounts are written to `users.json` (passwords are PBKDF2-hashed); runtim
 | Voice input and spoken replies | Browser Web Speech API; support depends on browser and permissions |
 | Signup, login, profile, cart, order preview, and simulated tracking | Implemented for the demo |
 | Real payment, delivery provider, production database, and account rate limiting | Not implemented |
-| Public deployment URL | Not configured yet; the app currently runs locally |
+| Public deployment URL | Render Blueprint is prepared; public URL is pending deployment |
 
 ## Test log
 
 The evaluation runner exercises the 40 sample intents in `data/intents.json` through `/api/decide` and the MCP tools. Latest recorded run: **40/40 passed**, rule-based parser, **0 LLM calls**, average **2.4 tool calls**; details are in [evals/report.json](evals/report.json).
 
 Run it with `python evals/run.py http://127.0.0.1:8000`. It rewrites `evals/report.json` with the latest run.
+
+## Deploy on Render
+
+The root `render.yaml` defines a Python web service. After this repository is pushed, create a Render Blueprint from it and wait for the deployment to finish. Render will provide the public HTTPS URL; open that URL in an incognito window to verify the page, menu, and signup flow. The free service may sleep when idle, and local `users.json` storage is ephemeral; this configuration is for a demo, not durable production accounts.
 
 ## AI usage log
 
