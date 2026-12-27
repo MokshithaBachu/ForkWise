@@ -47,6 +47,10 @@ Run it with `python evals/run.py http://127.0.0.1:8000`. It rewrites `evals/repo
 
 The root `render.yaml` defines a Python web service. After this repository is pushed, create a Render Blueprint from it and wait for the deployment to finish. Render will provide the public HTTPS URL; open that URL in an incognito window to verify the page, menu, and signup flow. The free service may sleep when idle, and local `users.json` storage is ephemeral; this configuration is for a demo, not durable production accounts.
 
+## Deploy on Vercel
+
+Vercel detects the FastAPI app from `app.py` and `requirements.txt`. User records are written to `/tmp` in Vercel's serverless runtime so signup can run, but `/tmp`, tokens, carts, and orders are temporary and instance-local. This deployment is suitable for a demo, not durable accounts or production ordering.
+
 ## AI usage log
 
 The application does not call an LLM or external generative-AI API. Intent parsing, filtering, scoring, and Hindi phrase handling run in local deterministic code; runtime LLM cost is zero. Voice input/replies use the browser's Web Speech APIs and may be processed by the browser's configured speech service.

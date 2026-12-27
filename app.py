@@ -1,4 +1,4 @@
-import json,re,math,time,secrets,hashlib,contextlib
+import json,re,math,time,secrets,hashlib,contextlib,os
 from pathlib import Path
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import FileResponse,JSONResponse
@@ -13,7 +13,7 @@ CENTER={c:(sum(r['lat'] for r in R.values() if r['city']==c)/n,sum(r['lng'] for 
 USERS,TOKENS,CARTS,ORDERS,CONF={},{},{},{},{}
 STAGES=['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED']; STEP=20; TTL=300
 DIETS={'veg','jain','eggetarian','nonveg'}
-DB=B/'users.json'
+DB=Path('/tmp/users.json') if os.getenv('VERCEL') else B/'users.json'
 if DB.exists():
     for k,v in json.loads(DB.read_text()).items():
         USERS[k]={**v,'email':v['email'].strip().lower() if v.get('email') else None,
